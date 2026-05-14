@@ -1,0 +1,213 @@
+import java.util.Scanner;
+
+public class Main {
+
+    static Scanner sc = new Scanner(System.in);
+
+    static final int Lab = 10;
+    static final int Equipments = 50;
+
+    static String[] labNames = new String[Lab];
+    static String[] labInchargeNames = new String[Lab];
+    static int[] systemCounts = new int[Lab];
+    static String[][] equipmentList = new String[Lab][Equipments];
+    static int[] equipmentCount = new int[Lab];
+
+    static int labCount = 0;
+
+    public static void main(String[] args) {
+        initializeLabs();
+
+        int choice;
+        do {
+            showMenu();
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine(); 
+
+            switch (choice) {
+                case 1:
+                    viewAllLabs();
+                    break;
+                case 2:
+                    viewLabDetails();
+                    break;
+                case 3:
+                    addEquipmentToLab();
+                    break;
+                case 4:
+                    searchEquipmentInLab();
+                    break;
+                case 5:
+                    showTotalLabsAndSystems();
+                    break;
+                case 6:
+                    addNewLab();
+                    break;
+                case 7:
+                    System.out.println("Exiting program...");
+                    break;
+                default:
+                    System.out.println("Invalid choice...Try again...");
+            }
+
+        } while (choice != 7);
+    }
+
+    static void showMenu() {
+        System.out.println("\n===*Computer Lab Management System*===");
+        System.out.println("1. View All Labs");
+        System.out.println("2. View Lab Details");
+        System.out.println("3. Add Equipment to Lab");
+        System.out.println("4. Search Equipment in Lab");
+        System.out.println("5. Show Total Number of Labs and Systems");
+        System.out.println("6. Add New Lab");
+        System.out.println("7. Exit");
+    }
+
+    static void initializeLabs() {
+        labNames[labCount] = "Supernova Lab";
+        labInchargeNames[labCount] = "Mr.Jagatheeswaran";
+        systemCounts[labCount] = 25;
+        equipmentList[labCount][equipmentCount[labCount]++] = "Desktop Computer";
+        equipmentList[labCount][equipmentCount[labCount]++] = "Printer";
+        equipmentList[labCount][equipmentCount[labCount]++] = "Routers";
+        labCount++;
+
+        labNames[labCount] = "Networking Lab";
+        labInchargeNames[labCount] = "Ms.Priya";
+        systemCounts[labCount] = 20;
+        equipmentList[labCount][equipmentCount[labCount]++] = "UPS";
+        equipmentList[labCount][equipmentCount[labCount]++] = "Monitors";
+        equipmentList[labCount][equipmentCount[labCount]++] = "Server";
+        labCount++;
+
+        labNames[labCount] = "Infozone Lab";
+        labInchargeNames[labCount] = "Mr. Arvind";
+        systemCounts[labCount] = 15;
+        equipmentList[labCount][equipmentCount[labCount]++] = "Audio Mixer";
+        equipmentList[labCount][equipmentCount[labCount]++] = "Projector";
+        equipmentList[labCount][equipmentCount[labCount]++] = "Multimedia PCs";
+        labCount++;
+    }
+
+    static void viewAllLabs() {
+        if (labCount == 0) {
+            System.out.println("No labs found.");
+            return;
+        }
+        System.out.println("\n--- List of Labs ---");
+        for (int i = 0; i < labCount; i++) {
+            System.out.println((i + 1) + ". " + labNames[i]);
+        }
+    }
+
+    static void viewLabDetails() {
+        viewAllLabs();
+        if (labCount == 0) return;
+
+        System.out.print("Enter lab number to view details: ");
+        int labIndex = sc.nextInt() - 1;
+        sc.nextLine();
+
+        if (labIndex >= 0 && labIndex < labCount) {
+            System.out.println("\n--- Lab Details ---");
+            System.out.println("Lab Name      : " + labNames[labIndex]);
+            System.out.println("Incharge      : " + labInchargeNames[labIndex]);
+            System.out.println("No. of Systems: " + systemCounts[labIndex]);
+            System.out.println("Equipment List:");
+            for (int i = 0; i < equipmentCount[labIndex]; i++) {
+                System.out.println(" - " + equipmentList[labIndex][i]);
+            }
+        } else {
+            System.out.println("Invalid lab selection.");
+        }
+    }
+
+    static void addEquipmentToLab() {
+        viewAllLabs();
+        if (labCount == 0) return;
+
+        System.out.print("Enter lab number to add equipment: ");
+        int labIndex = sc.nextInt() - 1;
+        sc.nextLine();
+
+        if (labIndex >= 0 && labIndex < labCount) {
+            if (equipmentCount[labIndex] >= Equipments) {
+                System.out.println("Cannot add more equipment. Limit reached.");
+                return;
+            }
+            System.out.print("Enter equipment name to add: ");
+            String newEquipment = sc.nextLine();
+            equipmentList[labIndex][equipmentCount[labIndex]++] = newEquipment;
+            System.out.println("Equipment added successfully to " + labNames[labIndex]);
+        } else {
+            System.out.println("Invalid lab selection.");
+        }
+    }
+
+    static void searchEquipmentInLab() {
+        viewAllLabs();
+        if (labCount == 0) return;
+
+        System.out.print("Enter lab number to search equipment: ");
+        int labIndex = sc.nextInt() - 1;
+        sc.nextLine();
+
+        if (labIndex >= 0 && labIndex < labCount) {
+            System.out.print("Enter equipment name to search: ");
+            String search = sc.nextLine();
+            boolean found = false;
+            for (int i = 0; i < equipmentCount[labIndex]; i++) {
+                if (equipmentList[labIndex][i].equalsIgnoreCase(search)) {
+                    System.out.println("Equipment found in " + labNames[labIndex]);
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                System.out.println("Equipment not found in selected lab.");
+            }
+        } else {
+            System.out.println("Invalid lab selection.");
+        }
+    }
+
+    static void showTotalLabsAndSystems() {
+        if (labCount == 0) {
+            System.out.println("No labs available.");
+            return;
+        }
+        int totalSystems = 0;
+        for (int i = 0; i < labCount; i++) {
+            totalSystems += systemCounts[i];
+        }
+        System.out.println("\nTotal Labs   : " + labCount);
+        System.out.println("Total Systems: " + totalSystems);
+    }
+
+    static void addNewLab() {
+        if (labCount >= Lab) {
+            System.out.println("Cannot add more labs. Limit reached.");
+            return;
+        }
+
+        System.out.print("Enter new lab name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter lab incharge name: ");
+        String incharge = sc.nextLine();
+
+        System.out.print("Enter number of systems in lab: ");
+        int systems = sc.nextInt();
+        sc.nextLine();
+
+        labNames[labCount] = name;
+        labInchargeNames[labCount] = incharge;
+        systemCounts[labCount] = systems;
+        equipmentCount[labCount] = 0; 
+
+        labCount++;
+        System.out.println("New lab added successfully!");
+    }
+}
